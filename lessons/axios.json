@@ -1,0 +1,103 @@
+{
+  "id": "axios/axios",
+  "commit": "ff6f62894640782779f6aeefdc752f02acbed3b4",
+  "title": "Đọc hồ sơ từ một API",
+  "intro": "Một trang cá nhân cần tải tên người dùng theo mã. Bạn dùng axios.get trong trình duyệt với bộ gửi XMLHttpRequest và cấu hình mặc định. Thử lần lượt một hồ sơ có thật và một mã bị thiếu.",
+  "takeaway": "Axios bọc việc gửi yêu cầu, phân loại mã trạng thái và chuyển đổi dữ liệu. Giao diện của bạn quyết định sẽ hiển thị gì ở mỗi nhánh.",
+  "lab": "Vẽ ba trạng thái của trang hồ sơ gồm đang tải, thành công và không tìm thấy. Thêm tình huống mất mạng. Bạn có thể đọc mã HTTP nếu chưa nhận bất kỳ phản hồi nào không?",
+  "quiz": {
+    "question": "Nếu máy chủ trả mã 404 kèm JSON mô tả lỗi, đọc thông báo ở đâu?",
+    "choices": [
+      "Ở kết quả thành công",
+      "Chỉ có thể xem trong máy chủ",
+      "Trong error.response.data ở nhánh bắt lỗi"
+    ],
+    "answer": 2,
+    "why": "Theo mặc định 404 bị từ chối. Axios vẫn chuyển đổi phần dữ liệu của phản hồi lỗi. Khi mất kết nối, error.response có thể không tồn tại."
+  },
+  "scenarios": [
+    {
+      "name": "Có hồ sơ",
+      "input": "GET /users/7",
+      "output": "200 · Hiển thị tên An",
+      "path": [
+        "config",
+        "adapter",
+        "send",
+        "status",
+        "data"
+      ]
+    },
+    {
+      "name": "Thiếu hồ sơ",
+      "input": "GET /users/99",
+      "output": "404 · Báo không tìm thấy",
+      "path": [
+        "config",
+        "adapter",
+        "send",
+        "status",
+        "fail",
+        "message"
+      ]
+    }
+  ],
+  "steps": {
+    "config": {
+      "label": "Ghép thiết lập",
+      "detail": "Lệnh gọi tắt axios.get đã chuyển địa chỉ và phương thức thành cấu hình. Axios ghép chúng với thiết lập chung của ứng dụng để từng trang có thể dùng chung các tùy chọn.",
+      "output": "Cấu hình hoàn chỉnh của yêu cầu GET.",
+      "file": "lib/core/Axios.js",
+      "line": 141,
+      "anchor": "config = mergeConfig(this.defaults, configOrUrl || {});"
+    },
+    "adapter": {
+      "label": "Chọn cách gửi",
+      "detail": "Bộ chuyển tiếp, hay adapter, nối Axios với môi trường đang chạy. Ở trình duyệt trong ví dụ này nó dùng XMLHttpRequest, thường gọi tắt là XHR.",
+      "output": "Đã chọn bộ gửi XHR.",
+      "file": "lib/core/dispatchRequest.js",
+      "line": 93,
+      "anchor": "const adapter = adapters.getAdapter(config.adapter || defaults.adapter, config);"
+    },
+    "send": {
+      "label": "Gửi yêu cầu",
+      "detail": "Trình duyệt gửi yêu cầu đến máy chủ. Trong khi chờ câu trả lời, giao diện có thể hiển thị trạng thái đang tải.",
+      "output": "Máy chủ phản hồi kèm mã trạng thái và nội dung.",
+      "file": "lib/adapters/xhr.js",
+      "line": 328,
+      "anchor": "request.send(requestData || null);"
+    },
+    "status": {
+      "label": "Phân loại phản hồi",
+      "detail": "Axios đối chiếu mã HTTP với quy tắc validateStatus. Mặc định dải 200 đến 299 được chấp nhận. Với 404, chương trình đi vào nhánh xử lý lỗi.",
+      "output": "200 được chấp nhận, 404 bị từ chối.",
+      "file": "lib/core/settle.js",
+      "line": 16,
+      "anchor": "if (!response.status || !validateStatus || validateStatus(response.status)) {"
+    },
+    "data": {
+      "label": "Lấy dữ liệu hồ sơ",
+      "detail": "Với nội dung JSON hợp lệ trong ví dụ, bước chuyển đổi giúp bạn đọc tên người dùng trực tiếp từ response.data.name.",
+      "output": "Hiển thị tên An.",
+      "file": "lib/core/dispatchRequest.js",
+      "line": 112,
+      "anchor": "response.data = transformData.call(config, config.transformResponse, response);"
+    },
+    "fail": {
+      "label": "Tạo thông tin lỗi",
+      "detail": "Axios tạo đối tượng lỗi có gắn phản hồi 404. Nhờ vậy mã ở giao diện phân biệt được thiếu hồ sơ và không kết nối được máy chủ.",
+      "output": "Một AxiosError chứa phản hồi của máy chủ.",
+      "file": "lib/core/settle.js",
+      "line": 19,
+      "anchor": "reject(new AxiosError("
+    },
+    "message": {
+      "label": "Đọc lời nhắn của máy chủ",
+      "detail": "Nếu có phản hồi, Axios áp dụng bước chuyển đổi cho cả dữ liệu trong nhánh lỗi. Giao diện có thể kiểm tra mã 404 rồi đưa ra lời nhắn dễ hiểu.",
+      "output": "Hiển thị “Không tìm thấy hồ sơ”.",
+      "file": "lib/core/dispatchRequest.js",
+      "line": 130,
+      "anchor": "reason.response.data = transformData.call("
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "name": "RepoFlow · Phân loại đơn sách",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "562b37e2-72c7-4b59-ad99-733244f8675b",
+      "name": "Bắt đầu",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"maDon\": \"DH-07\",\n  \"tongTien\": 500000\n}",
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "a2ca2679-828d-4802-a5b0-7082c1e98050",
+      "name": "Đơn mẫu",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        235,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "33a08bf4-4061-4638-8adb-11370e64aaa5",
+              "leftValue": "={{ $json.tongTien }}",
+              "rightValue": 500000,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": false,
+        "options": {}
+      },
+      "id": "dfbaa1aa-283e-49ea-ade5-39fc26b7936a",
+      "name": "Đủ ngưỡng ưu tiên",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        470,
+        160
+      ],
+      "onError": "stopWorkflow"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"nhom\": \"Ưu tiên\",\n  \"viecCanLam\": \"Xác nhận đơn ngay\"\n}",
+        "includeOtherFields": true,
+        "include": "all",
+        "options": {}
+      },
+      "id": "df022e3f-a412-477e-9efb-60ba86497b89",
+      "name": "Gắn nhãn ưu tiên",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"nhom\": \"Thường\",\n  \"viecCanLam\": \"Xử lý theo thứ tự\"\n}",
+        "includeOtherFields": true,
+        "include": "all",
+        "options": {}
+      },
+      "id": "6d9ea30a-bfce-486a-81a7-a68bb4775a29",
+      "name": "Gắn nhãn thường",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "Bắt đầu": {
+      "main": [
+        [
+          {
+            "node": "Đơn mẫu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đơn mẫu": {
+      "main": [
+        [
+          {
+            "node": "Đủ ngưỡng ưu tiên",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đủ ngưỡng ưu tiên": {
+      "main": [
+        [
+          {
+            "node": "Gắn nhãn ưu tiên",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gắn nhãn thường",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pmndrs/zustand",
+  "commit": "e76346b36c1e29e4de747996748fda3b22cda6d9",
+  "title": "Giỏ hàng cập nhật thế nào?",
+  "intro": "Nút thêm sách ở cuối trang, bộ đếm lại nằm ở đầu trang. Cả hai cùng dùng một kho trạng thái. Ban đầu giỏ hàng có hai cuốn và tên chủ giỏ là An.",
+  "takeaway": "Kho trạng thái lưu dữ liệu dùng chung. Khi có thay đổi, những nơi đã đăng ký nhận tin mới có thể cập nhật độc lập.",
+  "lab": "Vẽ một giỏ hàng có số lượng và tên chủ giỏ. Thử tăng số lượng, giữ nguyên tên rồi hủy đăng ký bộ đếm. Dự đoán dữ liệu và số hiển thị sau lần tăng kế tiếp.",
+  "quiz": {
+    "question": "Nếu bộ đếm hủy đăng ký rồi bạn thêm sách, điều gì xảy ra?",
+    "choices": [
+      "Kho vẫn đổi, bộ đếm này không nhận tin",
+      "Kho bị xóa",
+      "Số lượng bị khóa"
+    ],
+    "answer": 0,
+    "why": "Hủy đăng ký chỉ gỡ một hàm khỏi danh sách người nhận. Dữ liệu vẫn được phép cập nhật và các nơi khác vẫn nhận tin."
+  },
+  "scenarios": [
+    {
+      "name": "Thêm một cuốn",
+      "input": "Giỏ có 2 cuốn · Bấm thêm",
+      "output": "Bộ đếm hiển thị 3",
+      "path": [
+        "listen",
+        "compute",
+        "compare",
+        "merge",
+        "notify"
+      ]
+    },
+    {
+      "name": "Giữ nguyên giỏ",
+      "input": "Hàm cập nhật trả lại chính đối tượng cũ",
+      "output": "Vẫn là 2 · Không gửi tin",
+      "path": [
+        "listen",
+        "compute",
+        "compare",
+        "skip"
+      ]
+    }
+  ],
+  "steps": {
+    "listen": {
+      "label": "Theo dõi giỏ hàng",
+      "detail": "Bộ đếm đăng ký một hàm với kho. Kho lưu hàm đó để gọi lại khi dữ liệu thay đổi. Đây là lý do nút thêm sách không cần biết bộ đếm nằm ở đâu.",
+      "output": "Bộ đếm nằm trong danh sách nhận tin.",
+      "file": "src/vanilla.ts",
+      "line": 89,
+      "anchor": "listeners.add(listener)"
+    },
+    "compute": {
+      "label": "Tính trạng thái tiếp theo",
+      "detail": "Kho nhận giá trị mới hoặc một hàm tính từ trạng thái hiện tại. Tăng số sách từ 2 lên 3 là ví dụ cần biết giá trị cũ.",
+      "output": "Hàm trả về phần cần cập nhật hoặc chính đối tượng cũ.",
+      "file": "src/vanilla.ts",
+      "line": 69,
+      "anchor": "const nextState ="
+    },
+    "compare": {
+      "label": "Kiểm tra sự thay đổi",
+      "detail": "Object.is so sánh đối tượng theo tham chiếu. Một đối tượng mới có cùng số lượng vẫn được coi là khác. Trả lại chính đối tượng cũ sẽ bỏ qua khối cập nhật.",
+      "output": "Quyết định có cần ghi dữ liệu hay không.",
+      "file": "src/vanilla.ts",
+      "line": 73,
+      "anchor": "if (!Object.is(nextState, state)) {"
+    },
+    "merge": {
+      "label": "Ghép dữ liệu mới",
+      "detail": "Chế độ mặc định ghép các trường ở cấp ngoài cùng. Số lượng đổi thành 3, tên chủ giỏ vẫn lấy từ dữ liệu trước. Với dữ liệu lồng nhau, bạn phải tự ghép phần bên trong.",
+      "output": "Giỏ của An · 3 cuốn.",
+      "file": "src/vanilla.ts",
+      "line": 78,
+      "anchor": ": Object.assign({}, state, nextState)"
+    },
+    "notify": {
+      "label": "Báo cho bộ đếm",
+      "detail": "Kho gọi từng hàm đã đăng ký, truyền cả trạng thái mới và cũ. Bộ đếm trong ví dụ đọc số lượng mới và hiển thị nó.",
+      "output": "Giá trị hiển thị đổi từ 2 thành 3.",
+      "file": "src/vanilla.ts",
+      "line": 79,
+      "anchor": "listeners.forEach((listener) => listener(state, previousState))"
+    },
+    "skip": {
+      "label": "Bỏ qua cập nhật",
+      "detail": "Vì đối tượng trả về chính là đối tượng trước đó, điều kiện để cập nhật không thỏa. Danh sách hàm nhận tin không được gọi.",
+      "output": "Giỏ vẫn có 2 cuốn.",
+      "file": "src/vanilla.ts",
+      "line": 73,
+      "anchor": "if (!Object.is(nextState, state)) {"
+    }
+  }
+}

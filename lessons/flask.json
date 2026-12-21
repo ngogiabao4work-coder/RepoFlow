@@ -1,0 +1,102 @@
+{
+  "id": "pallets/flask",
+  "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+  "title": "Từ địa chỉ web đến dữ liệu",
+  "intro": "Bạn xây một trang lịch học. Đường dẫn /lessons/<int:id> chỉ nhận mã bài là số. Hàm xử lý trả về một từ điển Python chứa tên bài. Thử đổi số 7 thành chữ abc.",
+  "takeaway": "Quy tắc đường dẫn có thể kiểm tra và chuyển kiểu trước khi gọi hàm. Flask còn biến dữ liệu Python trả về thành phản hồi web.",
+  "lab": "Phác hai địa chỉ /lessons/7 và /lessons/abc. Thử đổi quy tắc int thành string. Dự đoán dữ liệu nhận được trong hàm và cách bạn xử lý tên bài bị thiếu.",
+  "quiz": {
+    "question": "Với quy tắc int, nếu nhập /lessons/abc thì hàm lấy bài có chạy không?",
+    "choices": [
+      "Không, đường dẫn không khớp",
+      "Có, với id bằng 0",
+      "Có, với id bằng abc"
+    ],
+    "answer": 0,
+    "why": "Phần abc không được bộ chuyển đổi số nguyên chấp nhận. Trong ví dụ chỉ có một quy tắc, Flask đi vào nhánh 404 trước khi gọi hàm lấy bài."
+  },
+  "scenarios": [
+    {
+      "name": "Mã dạng số",
+      "input": "GET /lessons/7",
+      "output": "200 · Nhận tên bài",
+      "path": [
+        "context",
+        "match",
+        "call",
+        "json",
+        "reply"
+      ]
+    },
+    {
+      "name": "Mã dạng chữ",
+      "input": "GET /lessons/abc",
+      "output": "404 · Địa chỉ không khớp",
+      "path": [
+        "context",
+        "match",
+        "miss",
+        "handle",
+        "reply"
+      ]
+    }
+  ],
+  "steps": {
+    "context": {
+      "label": "Chuẩn bị ngữ cảnh",
+      "detail": "Máy chủ chuyển yêu cầu vào Flask. Flask kích hoạt ngữ cảnh riêng cho lượt truy cập này để các bước sau biết đang xử lý yêu cầu nào.",
+      "output": "Mỗi lượt truy cập có dữ liệu yêu cầu của riêng nó.",
+      "file": "src/flask/app.py",
+      "line": 1657,
+      "anchor": "ctx.push()"
+    },
+    "match": {
+      "label": "Tách mã bài học",
+      "detail": "Flask nhờ bộ định tuyến so đường dẫn với mẫu đã khai báo. Đoạn <int:id> chấp nhận số nguyên dương hoặc 0 theo cấu hình mẫu.",
+      "output": "7 trở thành số nguyên, còn abc không khớp.",
+      "file": "src/flask/ctx.py",
+      "line": 410,
+      "anchor": "result = self.url_adapter.match(return_rule=True)  # type: ignore[union-attr]"
+    },
+    "call": {
+      "label": "Gọi hàm lấy bài",
+      "detail": "Kết quả định tuyến chứa tên điểm cuối và đối số. Flask tìm đúng hàm đã đăng ký rồi truyền id bằng 7. Trong ví dụ hàm này tìm tên bài và trả về một từ điển.",
+      "output": "Một từ điển Python chứa mã và tên bài học.",
+      "file": "src/flask/app.py",
+      "line": 1021,
+      "anchor": "return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]"
+    },
+    "json": {
+      "label": "Đổi từ điển sang JSON",
+      "detail": "Flask nhận thấy giá trị trả về là từ điển nên dùng bộ xử lý JSON. Nhờ vậy một ứng dụng web khác có thể đọc dữ liệu mà không cần hiểu đối tượng Python.",
+      "output": "Phản hồi JSON chứa thông tin bài số 7.",
+      "file": "src/flask/app.py",
+      "line": 1369,
+      "anchor": "rv = self.json.response(rv)"
+    },
+    "miss": {
+      "label": "Phát hiện đường dẫn sai",
+      "detail": "Lỗi định tuyến đã được lưu khi so khớp. Flask đưa lỗi này ra trước khi gọi hàm lấy dữ liệu, vì thế cơ sở dữ liệu chưa cần được truy vấn.",
+      "output": "Lỗi không tìm thấy địa chỉ.",
+      "file": "src/flask/app.py",
+      "line": 1010,
+      "anchor": "self.raise_routing_exception(req)"
+    },
+    "handle": {
+      "label": "Xử lý lỗi HTTP",
+      "detail": "Flask cho phép ứng dụng tùy chỉnh cách báo lỗi. Ở đây ta dùng xử lý mặc định nên người truy cập nhận một trang báo lỗi 404.",
+      "output": "Một phản hồi mang mã 404.",
+      "file": "src/flask/app.py",
+      "line": 1053,
+      "anchor": "rv = self.handle_user_exception(ctx, e)"
+    },
+    "reply": {
+      "label": "Trả kết quả",
+      "detail": "Đối tượng phản hồi chuyển mã trạng thái, thông tin đi kèm và nội dung cho máy chủ web. Trình duyệt có thể phân biệt kết quả thành công với lỗi dựa vào mã HTTP.",
+      "output": "Trình duyệt nhận kết quả tương ứng với địa chỉ.",
+      "file": "src/flask/app.py",
+      "line": 1665,
+      "anchor": "return response(environ, start_response)"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "psf/requests",
+  "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+  "title": "Lấy dữ liệu từ GitHub",
+  "intro": "Bạn muốn theo dõi mức độ phổ biến của một dự án mà không phải mở từng trang. Hãy dùng Requests để hỏi GitHub về một repo công khai và đọc số sao.",
+  "takeaway": "Hoàn thành việc gửi yêu cầu, nhận được mã thành công và đọc được JSON là ba kết quả khác nhau. Hãy kiểm tra lần lượt.",
+  "lab": "Mở https://api.github.com/repos/psf/requests trong trình duyệt. Tìm stargazers_count và open_issues_count. Đổi psf/requests thành expressjs/express rồi so sánh. Nút Chạy thử dùng bản sao trên máy nên số sao có thể khác số hiện tại.",
+  "quiz": {
+    "question": "Máy chủ trả 200 nhưng nội dung là một trang HTML. Điều gì xảy ra?",
+    "choices": [
+      "Luôn có số sao",
+      "Kiểm tra trạng thái báo lỗi 404",
+      "Đọc JSON có thể thất bại"
+    ],
+    "answer": 2,
+    "why": "Mã 200 cho biết yêu cầu đã thành công. HTML và JSON có cấu trúc khác nhau. Cần kiểm tra cả định dạng lẫn trường dữ liệu."
+  },
+  "scenarios": [
+    {
+      "name": "Repo công khai",
+      "input": "GET /repos/psf/requests",
+      "output": "200 · Đọc được số sao",
+      "path": [
+        "get",
+        "build",
+        "send",
+        "status",
+        "json"
+      ]
+    },
+    {
+      "name": "Repo không tồn tại",
+      "input": "GET /repos/psf/khong-co-repo-nay",
+      "output": "404 · Dừng đọc dữ liệu",
+      "path": [
+        "get",
+        "build",
+        "send",
+        "status",
+        "error"
+      ]
+    }
+  ],
+  "steps": {
+    "get": {
+      "label": "Chọn thông tin cần đọc",
+      "detail": "Bạn đưa địa chỉ API vào requests.get(). GET cho GitHub biết bạn muốn đọc thông tin. Requests chuyển địa chỉ cùng tham số sang bộ xử lý chung.",
+      "output": "Một yêu cầu GET tới api.github.com.",
+      "file": "src/requests/api.py",
+      "line": 87,
+      "anchor": "return request(\"get\", url, params=params, **kwargs)"
+    },
+    "build": {
+      "label": "Chuẩn bị yêu cầu",
+      "detail": "Phiên làm việc tập hợp địa chỉ, tham số và thông tin đi kèm thành một yêu cầu sẵn sàng để gửi. Bạn có thể kiểm tra URL cuối cùng tại đây.",
+      "output": "Một PreparedRequest chứa URL và thông tin gửi đi.",
+      "file": "src/requests/sessions.py",
+      "line": 635,
+      "anchor": "prep = self.prepare_request(req)"
+    },
+    "send": {
+      "label": "Gửi và chờ phản hồi",
+      "detail": "Requests giao việc truyền dữ liệu cho bộ kết nối phù hợp với HTTPS. Nếu GitHub trả lời, bạn nhận được cả mã trạng thái lẫn nội dung, kể cả khi repo không tồn tại.",
+      "output": "Một Response gồm status_code và nội dung.",
+      "file": "src/requests/sessions.py",
+      "line": 784,
+      "anchor": "r = adapter.send(request, **kwargs)"
+    },
+    "status": {
+      "label": "Kiểm tra mã HTTP",
+      "detail": "Trong ví dụ này bạn chủ động gọi raise_for_status(). Phương thức kiểm tra mã lỗi từ phía người gọi hoặc máy chủ. Mã 200 cho phép tiếp tục, 404 dẫn tới lỗi.",
+      "output": "Kiểm tra 200 hoặc 404 trước khi đọc số sao.",
+      "file": "src/requests/models.py",
+      "line": 1160,
+      "anchor": "if 400 <= self.status_code < 500:"
+    },
+    "json": {
+      "label": "Lấy trường số sao",
+      "detail": "Với phản hồi JSON thông thường có khai báo bảng mã, response.json() chuyển phần chữ thành dữ liệu Python. Chọn trường stargazers_count để đưa vào bảng theo dõi.",
+      "output": "Một số nguyên có thể lưu và so sánh theo ngày.",
+      "file": "src/requests/models.py",
+      "line": 1120,
+      "anchor": "return complexjson.loads(self.text, **kwargs)"
+    },
+    "error": {
+      "label": "Dừng và báo lỗi",
+      "detail": "Khi địa chỉ không tồn tại, raise_for_status() phát sinh HTTPError. Ứng dụng của bạn có thể bắt lỗi và đề nghị người dùng kiểm tra tên chủ sở hữu.",
+      "output": "Hiển thị “Không tìm thấy repo” thay cho giá trị 0 sai lệch.",
+      "file": "src/requests/models.py",
+      "line": 1171,
+      "anchor": "raise HTTPError(http_error_msg, response=self)"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "krisk/Fuse",
+  "commit": "c93ed10df0716a35260b762b3fd8346a3c0896c8",
+  "title": "Tìm kiếm khi gõ sai",
+  "intro": "Cửa hàng có ba sản phẩm là “laptop”, “tablet” và “mouse”. Người mua gõ “laptp”, thiếu chữ o. Nếu chỉ xét số ký tự gõ sai và bỏ qua vị trí khớp, bạn sẽ cho phép sai bao nhiêu để người mua vẫn tìm được laptop?",
+  "takeaway": "Ngưỡng thấp lọc chặt hơn. Ngưỡng cao giúp tìm được từ gõ sai, nhưng cũng có thể đưa vào nhiều kết quả kém liên quan.",
+  "lab": "Thử ghi ba từ khóa gần nhau như “bàn”, “bán”, “bạn”. Chọn ngưỡng nào cho tìm kiếm tên sản phẩm? Nếu tra mã đơn hàng thì bạn có nên cho phép sai ký tự không?",
+  "quiz": {
+    "question": "Vì sao siết ngưỡng từ 0,3 xuống 0,1 làm mất “laptop”?",
+    "choices": [
+      "Danh sách đã bị xóa",
+      "Một lỗi trên năm ký tự vượt mức 0,1",
+      "Ngưỡng nhỏ cho phép sai nhiều hơn"
+    ],
+    "answer": 1,
+    "why": "Trong ví dụ bỏ qua vị trí này, điểm lỗi là 1/5 = 0,2. Điểm ấy nhỏ hơn 0,3 nhưng lớn hơn 0,1."
+  },
+  "scenarios": [
+    {
+      "name": "Cho phép sai",
+      "input": "laptp · Ngưỡng 0,3",
+      "output": "Tìm thấy laptop",
+      "path": [
+        "query",
+        "each",
+        "distance",
+        "allow",
+        "rank"
+      ]
+    },
+    {
+      "name": "Lọc chặt",
+      "input": "laptp · Ngưỡng 0,1",
+      "output": "Không có kết quả",
+      "path": [
+        "query",
+        "each",
+        "distance",
+        "reject",
+        "empty"
+      ]
+    }
+  ],
+  "steps": {
+    "query": {
+      "label": "Đọc từ khóa",
+      "detail": "Fuse nhận chuỗi “laptp”. Danh sách này chỉ gồm các tên sản phẩm, nên Fuse chọn cách duyệt danh sách chuỗi. Ví dụ dùng tìm kiếm mặc định, không giới hạn số kết quả.",
+      "output": "Từ khóa có 5 ký tự.",
+      "file": "src/core/index.ts",
+      "line": 307,
+      "anchor": "? this._searchStringList(query)!"
+    },
+    "each": {
+      "label": "So với từng sản phẩm",
+      "detail": "Bộ tìm kiếm xét từng tên đã được lập chỉ mục. Nó có thể chấp nhận một số ký tự thiếu, thừa hoặc bị thay thế.",
+      "output": "So “laptp” với “laptop”, “tablet” và “mouse”.",
+      "file": "src/core/index.ts",
+      "line": 355,
+      "anchor": "const searchResult = searcher.searchIn(text)"
+    },
+    "distance": {
+      "label": "Ước lượng độ sai",
+      "detail": "Thêm một chữ o vào “laptp” sẽ thành “laptop”. Khi bỏ qua vị trí, một lỗi trên năm ký tự tương ứng với điểm sai lệch 0,2. Thuật toán có thể loại sớm nếu vượt ngưỡng.",
+      "output": "Điểm càng gần 0 thì càng khớp.",
+      "file": "src/search/fuzzy/bitap.ts",
+      "line": 62,
+      "anchor": "if (ignoreLocation) return accuracy"
+    },
+    "allow": {
+      "label": "Giữ ứng viên",
+      "detail": "Điểm 0,2 nằm trong ngưỡng 0,3. Thuật toán giữ vị trí khớp và có thể tiếp tục tìm một vị trí còn tốt hơn.",
+      "output": "“laptop” vượt qua bộ lọc.",
+      "file": "src/search/fuzzy/bitap.ts",
+      "line": 156,
+      "anchor": "if (score <= currentThreshold) {"
+    },
+    "rank": {
+      "label": "Xếp hạng kết quả",
+      "detail": "Sau khi chấm điểm, Fuse sắp xếp các mục khớp và đưa dữ liệu gốc trở lại kết quả. Giao diện có thể lấy tên sản phẩm để hiển thị.",
+      "output": "Một kết quả là laptop.",
+      "file": "src/core/index.ts",
+      "line": 314,
+      "anchor": "results.sort(isString(query) ? stable : comparator)"
+    },
+    "reject": {
+      "label": "Dừng tìm với mức lỗi cao hơn",
+      "detail": "Với ngưỡng 0,1 thì ngay cả một lỗi cũng vượt giới hạn. Vì không có kết quả khớp chính xác, tăng số lỗi cho phép trong vòng tìm tiếp theo cũng vô ích.",
+      "output": "“laptop” bị loại.",
+      "file": "src/search/fuzzy/bitap.ts",
+      "line": 176,
+      "anchor": "if (score > currentThreshold) {"
+    },
+    "empty": {
+      "label": "Trả danh sách trống",
+      "detail": "Không có tên nào qua được bộ lọc. Giao diện có thể đề xuất người mua kiểm tra lại từ khóa hoặc chủ động nới ngưỡng.",
+      "output": "Không có sản phẩm phù hợp.",
+      "file": "src/core/index.ts",
+      "line": 322,
+      "anchor": "return format(results, this._docs, {"
+    }
+  }
+}

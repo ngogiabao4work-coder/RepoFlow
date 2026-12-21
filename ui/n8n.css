@@ -1,0 +1,190 @@
+.detail .order-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 0 0 15px;
+  max-width: none;
+}
+.order-guide span {
+  margin-right: auto;
+}
+.order-map {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 20px 0 4px;
+  color: #465b50;
+  font-size: 0.82rem;
+  font-weight: 580;
+}
+.order-map span {
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--wash);
+  border: 1px solid #d8e4db;
+  text-align: center;
+}
+.order-map .current {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
+.order-map .stopped {
+  color: #933c13;
+  background: #ffead9;
+  border-color: #dcac87;
+}
+.order-map .fork {
+  display: grid;
+  gap: 9px;
+  margin-left: 15px;
+  position: relative;
+}
+.order-map .fork::before {
+  position: absolute;
+  content: '';
+  top: 24%;
+  bottom: 24%;
+  left: -14px;
+  width: 14px;
+  border: solid #8aa699;
+  border-width: 1px 0 1px 1px;
+  border-radius: 5px 0 0 5px;
+}
+.order-map .fork::after {
+  position: absolute;
+  content: '';
+  left: -20px;
+  top: 50%;
+  width: 7px;
+  border-top: 1px solid #8aa699;
+}
+.order-map small {
+  margin-right: 8px;
+  font:
+    500 0.75rem 'IBM Plex Mono',
+    monospace;
+}
+@media (max-width: 1120px) {
+  .order-map {
+    gap: 2px;
+    font-size: 0.78rem;
+  }
+  .order-map span {
+    padding: 6px 4px;
+  }
+  .order-map small {
+    display: block;
+    margin-right: 0;
+  }
+  .order-map .fork {
+    margin-left: 18px;
+  }
+}
+.order-trace {
+  font-size: 0.86rem;
+  color: #42564c;
+  margin-bottom: 22px;
+  width: 100%;
+}
+.order-trace pre {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font:
+    500 0.86rem/1.65 'IBM Plex Mono',
+    Inter,
+    monospace;
+}
+.order-lab p,
+.order-uses p {
+  margin-top: 12px;
+}
+.order-inputs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px 0 15px;
+  align-items: end;
+}
+.order-inputs label {
+  flex: 1 1 142px;
+  min-width: 0;
+  font-size: 0.87rem;
+  font-weight: 570;
+}
+.order-inputs input,
+.order-inputs select {
+  display: block;
+  background: white;
+  border: 1px solid #cbd8d0;
+  border-radius: 8px;
+  padding: 0 10px;
+  width: 100%;
+  height: 40px;
+  font-size: 0.96rem;
+  font-weight: 480;
+  margin-top: 5px;
+}
+.order-inputs .icon {
+  height: 40px;
+}
+.order-outcome {
+  display: grid;
+  gap: 4px;
+  padding: 15px 18px;
+  border-radius: 10px;
+  background: #edf7f1;
+  color: #164f3a;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.order-outcome.issue {
+  background: #fff2e6;
+  color: #8a3b17;
+}
+.order-download {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.order-download p {
+  margin: 6px 0 4px;
+}
+.order-download .btn {
+  margin: 15px 17px 0 0;
+}
+.order-uses .toggle {
+  margin-top: 18px;
+}
+.example-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+.example-flow li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+}
+.example-flow span {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 0.85rem;
+  font-weight: 580;
+}
+.order-uses .automation-note {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 18px;
+  font-size: 0.89rem;
+}

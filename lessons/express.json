@@ -1,0 +1,93 @@
+{
+  "id": "expressjs/express",
+  "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+  "title": "API xử lý yêu cầu ra sao?",
+  "intro": "Bạn làm một kệ sách online. Khi người đọc mở /books, trình duyệt cần lấy danh sách sách. Giả sử máy chủ chỉ khai báo một đường dẫn GET /books và trả dữ liệu JSON.",
+  "takeaway": "Một yêu cầu mang theo cả phương thức và đường dẫn. Máy chủ chọn hàm xử lý phù hợp, rồi đóng gói kết quả thành phản hồi HTTP.",
+  "lab": "Vẽ thêm đường dẫn GET /books/7. Ghi ra hai trường hợp cùng đi vào hàm này nhưng một lần tìm thấy sách, một lần không. Bạn sẽ dùng mã 200 và 404 ở đâu?",
+  "quiz": {
+    "question": "Nếu gõ đúng /books nhưng gửi POST thì sao?",
+    "choices": [
+      "Vẫn nhận danh sách",
+      "Không có route khớp",
+      "Express tự thêm một cuốn sách"
+    ],
+    "answer": 1,
+    "why": "Ví dụ chỉ khai báo GET. POST là một phương thức khác nên không vào hàm lấy sách. Với cách xử lý mặc định trong ví dụ, kết quả là 404."
+  },
+  "scenarios": [
+    {
+      "name": "Đúng địa chỉ",
+      "input": "GET /books",
+      "output": "200 · Danh sách sách",
+      "path": [
+        "receive",
+        "setup",
+        "router",
+        "serialize",
+        "send"
+      ]
+    },
+    {
+      "name": "Sai địa chỉ",
+      "input": "GET /book",
+      "output": "404 · Không tìm thấy",
+      "path": [
+        "receive",
+        "setup",
+        "router",
+        "missing"
+      ]
+    }
+  ],
+  "steps": {
+    "receive": {
+      "label": "Nhận yêu cầu",
+      "detail": "Khi có người mở đường dẫn, máy chủ HTTP của Node gọi ứng dụng Express. Một đối tượng chứa câu hỏi của trình duyệt, đối tượng còn lại dùng để viết câu trả lời.",
+      "output": "req chứa yêu cầu, res dùng để trả lời.",
+      "file": "lib/express.js",
+      "line": 38,
+      "anchor": "app.handle(req, res, next);"
+    },
+    "setup": {
+      "label": "Chuẩn bị phản hồi",
+      "detail": "Express gắn thêm tiện ích cho cặp yêu cầu và phản hồi. Nhờ vậy hàm xử lý có thể gửi JSON chỉ bằng một lệnh.",
+      "output": "Hàm xử lý có thể gọi res.json().",
+      "file": "lib/application.js",
+      "line": 170,
+      "anchor": "Object.setPrototypeOf(res, this.response)"
+    },
+    "router": {
+      "label": "Tìm nơi xử lý",
+      "detail": "Express chuyển việc đối chiếu cho router. Router lần theo các quy tắc đã đăng ký, xét phương thức GET và đường dẫn. Hàm của bạn chỉ chạy khi khớp.",
+      "output": "GET /books có quy tắc xử lý, GET /book thì không.",
+      "file": "lib/application.js",
+      "line": 177,
+      "anchor": "this.router.handle(req, res, done);"
+    },
+    "serialize": {
+      "label": "Đóng gói dữ liệu",
+      "detail": "Hàm của trang sách gọi res.json với danh sách. Express đổi dữ liệu JavaScript thành văn bản JSON và đặt kiểu nội dung để bên nhận biết cách đọc.",
+      "output": "Ví dụ [{\"id\":7,\"title\":\"Dế Mèn\"}]",
+      "file": "lib/response.js",
+      "line": 242,
+      "anchor": "var body = stringify(obj, replacer, spaces, escape)"
+    },
+    "send": {
+      "label": "Gửi về trình duyệt",
+      "detail": "Đối với yêu cầu GET này, res.send kết thúc phản hồi bằng cách ghi nội dung vào kết nối. Bây giờ giao diện có thể dùng tên sách để vẽ danh sách.",
+      "output": "HTTP 200 · Trình duyệt nhận danh sách.",
+      "file": "lib/response.js",
+      "line": 218,
+      "anchor": "this.end(chunk, encoding);"
+    },
+    "missing": {
+      "label": "Trả về 404",
+      "detail": "Khi router hết quy tắc mà chưa có câu trả lời, nó gọi hàm dự phòng. Dòng này là nơi Express đã chuẩn bị hàm đó từ đầu. Phần tạo nội dung lỗi thuộc gói finalhandler.",
+      "output": "HTTP 404 · Không có địa chỉ /book.",
+      "file": "lib/application.js",
+      "line": 154,
+      "anchor": "var done = callback || finalhandler(req, res, {"
+    }
+  }
+}

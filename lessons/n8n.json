@@ -1,0 +1,175 @@
+{
+  "id": "n8n-io/n8n",
+  "commit": "91678ec1c0c8aae22244f013d04a42f4f7e06a0d",
+  "title": "Một workflow n8n chạy thế nào?",
+  "intro": "Bạn bán sách và muốn ưu tiên đơn từ 500.000đ. Trong n8n, workflow là sơ đồ công việc, mỗi nút (node) làm một việc, còn đường nối chuyển dữ liệu sang nút tiếp theo. Chọn một đơn để theo dõi một lượt chạy từ lúc bấm nút đến khi có kết quả.",
+  "takeaway": "Hãy nhìn số bản ghi ở từng đầu ra. Mỗi đơn hợp lệ đi một nhánh IF. Nếu cùng lúc có nhiều đơn, cả hai nhánh đều có thể có việc để làm. Nếu IF báo lỗi kiểu dữ liệu, hãy xem lại đầu vào của nó trước.",
+  "lab": "Đổi ngưỡng trong IF thành 700000 rồi thử ba đơn 699999, 700000 và 700001. Dự đoán kết quả trước khi chạy. Để tự động xử lý đơn thật, thay bước nhập tay bằng Webhook, dùng mã đơn để cập nhật đúng dòng trong Google Sheets rồi chỉ báo cho nhân viên với đơn ưu tiên.",
+  "quiz": {
+    "question": "Một lượt chạy đưa vào IF hai đơn hợp lệ, lần lượt 320.000đ và 500.000đ. Với ngưỡng ≥ 500.000đ, hai đơn sẽ đi đâu?",
+    "choices": [
+      "Cả hai đi nhánh thường vì đơn đầu tiên dưới ngưỡng.",
+      "Đơn 320.000đ đi nhánh thường, đơn 500.000đ đi nhánh ưu tiên.",
+      "Chỉ đơn 500.000đ được giữ lại, đơn còn lại bị xóa."
+    ],
+    "answer": 1,
+    "why": "IF xét riêng từng bản ghi. Dấu ≥ tính cả giá trị bằng ngưỡng. Hai đầu ra đều đã nối tới nút xử lý nên mỗi đơn đều được gắn nhãn."
+  },
+  "scenarios": [
+    {
+      "name": "Đúng ngưỡng",
+      "input": "Đơn DH-07 · 500.000đ",
+      "output": "Thành công · Ưu tiên",
+      "amount": 500000,
+      "path": [
+        "launch",
+        "trigger",
+        "order",
+        "validate",
+        "compare",
+        "priority",
+        "route",
+        "label",
+        "finish"
+      ]
+    },
+    {
+      "name": "Dưới ngưỡng",
+      "input": "Đơn DH-07 · 320.000đ",
+      "output": "Thành công · Thường",
+      "amount": 320000,
+      "path": [
+        "launch",
+        "trigger",
+        "order",
+        "validate",
+        "compare",
+        "normal",
+        "route",
+        "label",
+        "finish"
+      ]
+    },
+    {
+      "name": "Sai kiểu dữ liệu",
+      "input": "Đơn DH-07 · “500000” dạng chữ",
+      "output": "Lỗi tại IF · Chưa gắn nhãn",
+      "amount": "500000",
+      "path": [
+        "launch",
+        "trigger",
+        "order",
+        "validate",
+        "invalid",
+        "halt",
+        "failed"
+      ]
+    }
+  ],
+  "steps": {
+    "launch": {
+      "label": "Bắt đầu lượt chạy",
+      "detail": "Khi bạn bấm Execute workflow trong n8n, ứng dụng tạo một lượt chạy (execution). Với mẫu chạy tay này, dịch vụ chọn điểm bắt đầu rồi giao sơ đồ cho bộ máy thực thi. Bạn có thể chạy lại cùng một sơ đồ với dữ liệu khác nhau.",
+      "output": "Một lượt chạy mới bắt đầu từ Manual Trigger.",
+      "file": "packages/cli/src/manual-execution.service.ts",
+      "line": 190,
+      "anchor": "return workflowExecute.run({"
+    },
+    "trigger": {
+      "label": "Kích hoạt thủ công",
+      "detail": "Manual Trigger là nút đầu tiên. Nó phát ra một bản ghi (item) có phần dữ liệu JSON rỗng. Có một bản ghi để xử lý nên nút tiếp theo chạy được. Với đơn thật, Webhook có thể nhận dữ liệu ngay khi cửa hàng báo có đơn mới.",
+      "output": "1 bản ghi rỗng đi tới nút Đơn mẫu.",
+      "file": "packages/nodes-base/nodes/ManualTrigger/ManualTrigger.node.ts",
+      "line": 42,
+      "anchor": "this.emit([this.helpers.returnJsonArray([{}])]);"
+    },
+    "order": {
+      "label": "Tạo đơn mẫu",
+      "detail": "Nút Edit Fields tên “Đơn mẫu” đọc JSON đã chuẩn bị sẵn và tạo hai trường maDon và tongTien. Trong n8n, $json chỉ phần dữ liệu của bản ghi đang xét. Biểu thức $json.tongTien lấy số tiền từ chính đơn này.",
+      "output": "IF nhận một bản ghi của đơn DH-07.",
+      "file": "packages/nodes-base/nodes/Set/v2/raw.mode.ts",
+      "line": 48,
+      "anchor": "newData = parseJsonParameter(json, node, i);"
+    },
+    "validate": {
+      "label": "Kiểm tra kiểu dữ liệu",
+      "detail": "IF được đặt để so sánh hai số và kiểm tra kiểu nghiêm ngặt. 500000 và “500000” trông giống nhau trên màn hình. Trong JSON, dấu ngoặc kép khiến giá trị thứ hai trở thành văn bản. Đây là điều cần kiểm tra khi lấy dữ liệu từ biểu mẫu.",
+      "output": "Giá trị dạng số được đem so sánh. Chuỗi văn bản khiến IF báo lỗi.",
+      "file": "packages/workflow/src/type-validation.ts",
+      "line": 384,
+      "anchor": "if (strict && typeof value !== 'number') {"
+    },
+    "compare": {
+      "label": "So với 500.000đ",
+      "detail": "Quy tắc trong IF là “lớn hơn hoặc bằng”. Bộ so sánh lấy tongTien ở vế trái và ngưỡng 500000 ở vế phải. Nếu muốn chỉ ưu tiên đơn trên 500.000đ, bạn phải đổi phép so sánh thành lớn hơn.",
+      "output": "Kết quả so sánh quyết định cổng ra cho riêng đơn này.",
+      "file": "packages/workflow/src/node-parameters/filter-parameter.ts",
+      "line": 382,
+      "anchor": "return left >= right;"
+    },
+    "priority": {
+      "label": "Đi nhánh ưu tiên",
+      "detail": "500.000đ bằng ngưỡng nên điều kiện đúng. IF đưa nguyên bản ghi vào đầu ra true. Đơn được chọn để xử lý ưu tiên. Việc ghi nhãn là nhiệm vụ của nút tiếp theo.",
+      "output": "Cổng true có 1 đơn. Cổng false có 0 đơn.",
+      "file": "packages/nodes-base/nodes/If/V2/IfV2.node.ts",
+      "line": 130,
+      "anchor": "trueItems.push(item);"
+    },
+    "normal": {
+      "label": "Đi nhánh thường",
+      "detail": "320.000đ thấp hơn ngưỡng. IF đưa đơn vào đầu ra false. Đây là kết quả hợp lệ của phép so sánh. Bạn vẫn có thể nối nhánh này tới bước ghi nhận hoặc xử lý sau.",
+      "output": "Cổng true có 0 đơn. Cổng false có 1 đơn.",
+      "file": "packages/nodes-base/nodes/If/V2/IfV2.node.ts",
+      "line": 132,
+      "anchor": "falseItems.push(item);"
+    },
+    "route": {
+      "label": "Theo đường nối",
+      "detail": "Sau mỗi nút, bộ máy thực thi đối chiếu các cổng ra với đường nối trên sơ đồ. Trong mẫu này, chỉ cổng có dữ liệu mới đưa nút kế tiếp vào danh sách chờ chạy. Nếu bạn quên nối cổng false, các đơn dưới ngưỡng sẽ dừng ở IF.",
+      "output": "Chỉ một trong hai nút gắn nhãn nhận được đơn DH-07.",
+      "file": "packages/core/src/execution-engine/workflow-execute.ts",
+      "line": 2909,
+      "anchor": "(nodeSuccessData![outputIndex].length !== 0 ||"
+    },
+    "label": {
+      "label": "Gắn nhãn cho đơn",
+      "detail": "Nút Edit Fields ở nhánh được chọn giữ lại maDon và tongTien nhờ tùy chọn Include Other Input Fields, rồi thêm nhom và viecCanLam. Giữ mã đơn giúp thao tác sau cập nhật đúng dòng trong bảng theo dõi.",
+      "output": "Đơn đã có nhãn xử lý và việc cần làm tiếp theo.",
+      "file": "packages/nodes-base/nodes/Set/v2/helpers/utils.ts",
+      "line": 124,
+      "anchor": "fieldHelper.set(newItem.json, key, newFields[key] as IDataObject);"
+    },
+    "finish": {
+      "label": "Đọc kết quả cuối",
+      "detail": "Bộ máy thực thi ghi kết quả từng nút và xét các đường nối còn dữ liệu. Khi đã hết việc và không có lỗi, lượt chạy này kết thúc thành công. Trong n8n, mở Output của nút gắn nhãn để kiểm tra cả mã đơn, số tiền và việc cần làm.",
+      "output": "Trạng thái success. Mẫu tạo ra một đơn đã phân loại. Để gửi tin hay ghi bảng, bạn cần nối thêm nút hành động.",
+      "file": "packages/core/src/execution-engine/workflow-execute.ts",
+      "line": 3144,
+      "anchor": "this.status = 'success';"
+    },
+    "invalid": {
+      "label": "Phát hiện giá trị chữ",
+      "detail": "Vế trái là chuỗi “500000”. IF cần một số nên báo lỗi trước khi có kết quả đúng hoặc sai. Nếu mặc định mọi đơn lỗi là đơn thường, bạn có thể bỏ sót đơn cần ưu tiên.",
+      "output": "Lỗi kiểu dữ liệu ở tongTien. Cả hai nút gắn nhãn đều chưa nhận đơn.",
+      "file": "packages/workflow/src/node-parameters/filter-parameter.ts",
+      "line": 192,
+      "anchor": "if (!leftValid) {"
+    },
+    "halt": {
+      "label": "Dừng tại IF",
+      "detail": "Mẫu đặt On Error thành Stop Workflow. Bộ máy thực thi ghi lỗi của IF và ngừng xử lý lượt chạy này. Khi dò lỗi, mở Input của IF rồi đối chiếu với Output của nút Đơn mẫu.",
+      "output": "Cần kiểm tra dữ liệu đưa vào IF. Chưa có nhãn hay việc cần làm.",
+      "file": "packages/core/src/execution-engine/workflow-execute.ts",
+      "line": 2482,
+      "anchor": "return { continueExecution: false, nodeSuccessData };"
+    },
+    "failed": {
+      "label": "Sửa và chạy lại",
+      "detail": "Lượt chạy mang trạng thái error. Trong nút Đơn mẫu, bỏ dấu ngoặc kép quanh 500000 để JSON chứa một số rồi bấm Execute workflow lại. Khi lấy dữ liệu thật, hãy kiểm tra định dạng trước khi đổi sang số.",
+      "output": "Chọn tình huống Đúng ngưỡng để xem lượt chạy sau khi sửa.",
+      "file": "packages/core/src/execution-engine/workflow-execute.ts",
+      "line": 3134,
+      "anchor": "this.status = 'error';"
+    }
+  }
+}

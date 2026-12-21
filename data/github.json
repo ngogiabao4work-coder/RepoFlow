@@ -1,0 +1,275 @@
+{
+  "items": [
+    {
+      "id": "react/react",
+      "stars": 251533,
+      "language": "JavaScript"
+    },
+    {
+      "id": "n8n-io/n8n",
+      "stars": 214810,
+      "language": "TypeScript"
+    },
+    {
+      "id": "tensorflow/tensorflow",
+      "stars": 200278,
+      "language": "C++"
+    },
+    {
+      "id": "microsoft/vscode",
+      "stars": 194614,
+      "language": "TypeScript"
+    },
+    {
+      "id": "ollama/ollama",
+      "stars": 190903,
+      "language": "Go"
+    },
+    {
+      "id": "flutter/flutter",
+      "stars": 181743,
+      "language": "Dart"
+    },
+    {
+      "id": "huggingface/transformers",
+      "stars": 170069,
+      "language": "Python"
+    },
+    {
+      "id": "langgenius/dify",
+      "stars": 163430,
+      "language": "Python"
+    },
+    {
+      "id": "open-webui/open-webui",
+      "stars": 161614,
+      "language": "Svelte"
+    },
+    {
+      "id": "Comfy-Org/ComfyUI",
+      "stars": 152244,
+      "language": "Python"
+    },
+    {
+      "id": "langchain-ai/langchain",
+      "stars": 151011,
+      "language": "Python"
+    },
+    {
+      "id": "vercel/next.js",
+      "stars": 144091,
+      "language": "JavaScript"
+    },
+    {
+      "id": "golang/go",
+      "stars": 138405,
+      "language": "Go"
+    },
+    {
+      "id": "shadcn-ui/ui",
+      "stars": 131147,
+      "language": "TypeScript"
+    },
+    {
+      "id": "kubernetes/kubernetes",
+      "stars": 127847,
+      "language": "Go"
+    },
+    {
+      "id": "electron/electron",
+      "stars": 124439,
+      "language": "C++"
+    },
+    {
+      "id": "nodejs/node",
+      "stars": 122646,
+      "language": "JavaScript"
+    },
+    {
+      "id": "godotengine/godot",
+      "stars": 122580,
+      "language": "C++"
+    },
+    {
+      "id": "rust-lang/rust",
+      "stars": 121900,
+      "language": "Rust"
+    },
+    {
+      "id": "mrdoob/three.js",
+      "stars": 121845,
+      "language": "JavaScript"
+    },
+    {
+      "id": "supabase/supabase",
+      "stars": 116248,
+      "language": "TypeScript"
+    },
+    {
+      "id": "d3/d3",
+      "stars": 114172,
+      "language": "Shell"
+    },
+    {
+      "id": "tauri-apps/tauri",
+      "stars": 113922,
+      "language": "Rust"
+    },
+    {
+      "id": "microsoft/TypeScript",
+      "stars": 112116,
+      "language": "Go"
+    },
+    {
+      "id": "axios/axios",
+      "stars": 109515,
+      "language": "JavaScript"
+    },
+    {
+      "id": "pytorch/pytorch",
+      "stars": 106209,
+      "language": "Python"
+    },
+    {
+      "id": "fastapi/fastapi",
+      "stars": 105598,
+      "language": "Python"
+    },
+    {
+      "id": "neovim/neovim",
+      "stars": 104507,
+      "language": "Vim Script"
+    },
+    {
+      "id": "microsoft/playwright",
+      "stars": 103012,
+      "language": "TypeScript"
+    },
+    {
+      "id": "tailwindlabs/tailwindcss",
+      "stars": 99231,
+      "language": "TypeScript"
+    },
+    {
+      "id": "puppeteer/puppeteer",
+      "stars": 95980,
+      "language": "TypeScript"
+    },
+    {
+      "id": "home-assistant/core",
+      "stars": 93057,
+      "language": "Python"
+    },
+    {
+      "id": "sveltejs/svelte",
+      "stars": 90290,
+      "language": "JavaScript"
+    },
+    {
+      "id": "django/django",
+      "stars": 90269,
+      "language": "Python"
+    },
+    {
+      "id": "vitejs/vite",
+      "stars": 84593,
+      "language": "TypeScript"
+    },
+    {
+      "id": "grafana/grafana",
+      "stars": 78642,
+      "language": "Go"
+    },
+    {
+      "id": "redis/redis",
+      "stars": 78102,
+      "language": "C"
+    },
+    {
+      "id": "pallets/flask",
+      "stars": 73680,
+      "language": "Python"
+    },
+    {
+      "id": "expressjs/express",
+      "stars": 69791,
+      "language": "JavaScript"
+    },
+    {
+      "id": "scikit-learn/scikit-learn",
+      "stars": 68631,
+      "language": "Python"
+    },
+    {
+      "id": "prometheus/prometheus",
+      "stars": 68475,
+      "language": "Go"
+    },
+    {
+      "id": "apache/echarts",
+      "stars": 67998,
+      "language": "TypeScript"
+    },
+    {
+      "id": "git/git",
+      "stars": 64866,
+      "language": "C"
+    },
+    {
+      "id": "socketio/socket.io",
+      "stars": 63280,
+      "language": "TypeScript"
+    },
+    {
+      "id": "pmndrs/zustand",
+      "stars": 59137,
+      "language": "TypeScript"
+    },
+    {
+      "id": "vuejs/core",
+      "stars": 55305,
+      "language": "TypeScript"
+    },
+    {
+      "id": "psf/requests",
+      "stars": 54910,
+      "language": "Python"
+    },
+    {
+      "id": "pandas-dev/pandas",
+      "stars": 50854,
+      "language": "Python"
+    },
+    {
+      "id": "hashicorp/terraform",
+      "stars": 50538,
+      "language": "Go"
+    },
+    {
+      "id": "apache/airflow",
+      "stars": 48001,
+      "language": "Python"
+    },
+    {
+      "id": "docker/compose",
+      "stars": 39393,
+      "language": "Go"
+    },
+    {
+      "id": "krisk/Fuse",
+      "stars": 20554,
+      "language": "JavaScript"
+    },
+    {
+      "id": "automatisch/automatisch",
+      "stars": 14051,
+      "language": "JavaScript"
+    },
+    {
+      "id": "prisma/orm",
+      "stars": 47830,
+      "language": "TypeScript"
+    }
+  ],
+  "time": 1797831754797
+}

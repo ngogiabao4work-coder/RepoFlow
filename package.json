@@ -1,0 +1,24 @@
+{
+  "name": "repoflow-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "prepare-repo": "node tools/prepare.js",
+    "check": "node tools/check.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "axios": "1.22.0",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "fuse.js": "7.6.0-beta.7",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.41.0",
+    "yauzl": "^3.4.0",
+    "zustand": "5.1.0"
+  }
+}
