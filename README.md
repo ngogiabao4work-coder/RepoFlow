@@ -4,6 +4,8 @@ RepoFlow giúp bạn học cách một dự án trên GitHub hoạt động. Ch�
 
 Thư viện có sẵn **54 repo thuộc 8 lĩnh vực** và **7 bài học tương tác**. Bạn có thể học trên máy mà không cần đăng nhập GitHub hay cấu hình khóa API. Khi muốn tìm hiểu thêm một repo hoặc tính năng, hãy dùng mẫu yêu cầu có sẵn để nhờ Codex soạn bài.
 
+![Trang Khám phá của RepoFlow với các bài học mẫu, danh mục theo lĩnh vực và bộ lọc thư viện repo](docs/images/repoflow-kham-pha.png)
+
 ## Cài đặt và mở lần đầu
 
 Cài [Node.js kèm npm](https://nodejs.org/en/download) và [Git](https://git-scm.com/downloads). Hướng dẫn dưới đây đã được thử trên Windows với Node.js 26 và npm 11.
@@ -41,16 +43,29 @@ python -m pip install --target .cache/python -r requirements.txt
 
 Chọn **Bài học → Một workflow n8n chạy thế nào?** hoặc [mở thẳng bài n8n](http://127.0.0.1:4318/#/lesson/n8n) khi máy chủ đang chạy.
 
-1. Trong tình huống **Đúng ngưỡng**, chọn từng bước trên sơ đồ hoặc bấm **Bước tiếp** để theo dõi một đơn sách từ lúc kích hoạt đến khi được gắn nhãn.
-2. Chọn **Mô phỏng đơn**. Giữ **Ngưỡng ưu tiên** ở `500000`, rồi thay đổi **Tổng tiền** và **Kiểu của tổng tiền** theo bảng dưới đây.
-3. Quay lại sơ đồ và chọn **Sai kiểu dữ liệu**. Xem đầu vào của nút IF để hiểu vì sao lượt chạy dừng.
-4. Chọn **Ứng dụng thực tế** để xem cách nhắc hạn nộp bài, theo dõi bản phát hành GitHub, phân loại đơn hàng hoặc tổng hợp chi tiêu.
+### Theo dõi một đơn sách qua 9 bước
+
+Trong tình huống **Đúng ngưỡng**, chọn từng bước trên sơ đồ hoặc bấm **Bước tiếp**. Đơn DH-07 có tổng tiền 500.000đ, vừa đủ để đi qua nhánh `true` của nút IF. Ở bước 8, bạn sẽ thấy nút **Edit Fields** gắn nhãn **Ưu tiên** và thêm việc cần làm là **Xác nhận đơn ngay**.
+
+![Sơ đồ 9 bước của bài n8n, bên trái là các bước xử lý, bên phải là dữ liệu đầu ra ở bước 8 và hai nhánh của nút IF](docs/images/n8n-so-do.png)
+
+### Thử đổi số tiền và kiểu dữ liệu
+
+Chọn **Mô phỏng đơn**. Giữ **Ngưỡng ưu tiên** ở `500000`, rồi thay đổi **Tổng tiền** và **Kiểu của tổng tiền** theo bảng dưới đây.
 
 | Tổng tiền | Kiểu dữ liệu | Kết quả mong đợi |
 | --- | --- | --- |
 | `320000` | Số | **Thường** · Xử lý theo thứ tự |
 | `500000` | Số | **Ưu tiên** · Xác nhận đơn ngay vì `500000 ≥ 500000` |
 | `500000` | Văn bản | **Sai kiểu dữ liệu** · Dừng tại IF vì điều kiện so sánh yêu cầu một số |
+
+![Mô phỏng đơn 320.000đ với ngưỡng 500.000đ. Nút IF trả về false, đơn được xếp vào nhóm Thường để xử lý theo thứ tự.](docs/images/n8n-mo-phong.png)
+
+Quay lại sơ đồ và chọn **Sai kiểu dữ liệu**. Xem đầu vào của nút IF để hiểu vì sao lượt chạy dừng.
+
+### Áp dụng vào công việc thực tế
+
+Chọn **Ứng dụng thực tế** để xem cách nhắc hạn nộp bài, theo dõi bản phát hành GitHub, phân loại đơn hàng hoặc tổng hợp chi tiêu.
 
 Để thử trong n8n, chọn **Tải workflow mẫu** trong bài học hoặc mở [tệp JSON mẫu](public/n8n-don-hang.json). Trong n8n, tạo workflow mới, nhập tệp JSON vừa tải và bấm **Execute workflow**. Đổi `tongTien` trong nút **Đơn mẫu** thành `320000`, chạy lại và xem **Output** của nút **Gắn nhãn thường**.
 
