@@ -6,6 +6,18 @@ Thư viện có sẵn **54 repo thuộc 8 lĩnh vực** và **7 bài học tươ
 
 ![Trang Khám phá của RepoFlow với các bài học mẫu, danh mục theo lĩnh vực và bộ lọc thư viện repo](docs/images/repoflow-kham-pha.png)
 
+## Bắt đầu từ câu hỏi bạn đang có
+
+Sau khi mở RepoFlow, vào **Bài học** rồi chọn một ví dụ.
+
+| Bạn muốn biết… | Chọn bài | Thử quan sát |
+| --- | --- | --- |
+| Vì sao đơn 500.000đ được ưu tiên? | [n8n](http://127.0.0.1:4318/#/lesson/n8n) | Đổi tổng tiền thành 320.000đ và xem nhánh IF thay đổi. |
+| Máy chủ chọn đoạn xử lý nào khi nhận yêu cầu? | [Express](http://127.0.0.1:4318/#/lesson/express) | Theo dõi đường dẫn từ lúc nhận yêu cầu đến khi trả phản hồi. |
+| Ứng dụng xử lý thế nào khi tìm hồ sơ không có trong hệ thống? | [Axios](http://127.0.0.1:4318/#/lesson/axios) | So sánh phản hồi 200 và 404. |
+
+Các liên kết trong bảng mở bài học trên máy sau khi bạn khởi động RepoFlow theo hướng dẫn bên dưới.
+
 ## Cài đặt và mở lần đầu
 
 Cài [Node.js kèm npm](https://nodejs.org/en/download) và [Git](https://git-scm.com/downloads). Hướng dẫn dưới đây đã được thử trên Windows với Node.js 26 và npm 11.
